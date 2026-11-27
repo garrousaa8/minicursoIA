@@ -2,8 +2,8 @@
 
 **Approved**: 2026-11-26 - user: "aprovo, implemente"
 **Settled mid-build:** nenhum
-**Review:** pendente
-**Fix pass:** pendente
+**Review:** sent at 9b561ac
+**Fix pass:** done - sem alterações; a execução de navegador permanece bloqueada neste ambiente e as lacunas de teste da revisão permanecem abertas.
 
 ## Problem
 
@@ -92,4 +92,6 @@ O visitante abre a página pública e alcança cada seção prevista pelo menu.
 - `PRODUCT_BACKLOG.md` — PB-01, prioridade, critérios e dependências.
 - `prd.md` — primeira entrega, componentes e exclusões.
 - `.specs/features/pb-01/request.md` — pedido do usuário.
+
+
 
