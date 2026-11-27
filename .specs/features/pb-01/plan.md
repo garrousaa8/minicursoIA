@@ -1,7 +1,7 @@
 ﻿# PB-01 — Estrutura da página e navegação
 
 **Approved**: 2026-11-26 - user: "aprovo, implemente"
-**Settled mid-build:** nenhum
+**Settled mid-build:** user: "faça em react e typescript"
 **Review:** sent at 9b561ac
 **Fix pass:** done - sem alterações; a execução de navegador permanece bloqueada neste ambiente e as lacunas de teste da revisão permanecem abertas.
 
@@ -13,16 +13,16 @@ Ao concluir este item, qualquer visitante poderá acessar uma estrutura de pági
 
 ## Shape
 
-A estrutura reutiliza as seções e os limites da primeira entrega descritos em `prd.md` e `PRODUCT_BACKLOG.md`, sem duplicar os conteúdos reservados aos próximos itens. As regras de navegação ficam nos links e destinos HTML, verificáveis por testes e no navegador; ainda não existe infraestrutura de testes no projeto.
+A estrutura reutiliza as seções e os limites da primeira entrega descritos em `prd.md` e `PRODUCT_BACKLOG.md`, sem duplicar os conteúdos reservados aos próximos itens. React e TypeScript renderizam links e destinos HTML, verificáveis por testes e no navegador (AD-002).
 
-1. O visitante abre `index.html` (new), que entrega a página pública com cabeçalho, navegação e regiões semânticas.
-2. O visitante ativa um link em `index.html` (new); o navegador segue seu fragmento até a seção correspondente.
-3. `style.css` (new) fornece apresentação adaptável e foco visível aos links da página.
+1. O visitante abre `index.html` (exists), que carrega `src/main.tsx` (new) e renderiza `src/App.tsx` (new), com cabeçalho, navegação e regiões semânticas.
+2. O visitante ativa um link renderizado por `src/App.tsx` (new); o navegador segue seu fragmento até a seção correspondente.
+3. `style.css` (exists) fornece apresentação adaptável e foco visível aos links da página.
 
 ```mermaid
 flowchart LR
-    A[Visitante] -->|1. abre| B[index.html]
-    B -->|2. link por fragmento| C[Seção em index.html]
+    A[Visitante] -->|1. abre| B[src/App.tsx]
+    B -->|2. link por fragmento| C[Seção em src/App.tsx]
     D[style.css] -->|3. apresentação e foco| B
 ```
 
@@ -32,19 +32,21 @@ flowchart LR
 | --- | --- |
 | domínio | Nenhum comportamento existente é alterado; ainda não há implementação. |
 | dados armazenados | Nada a migrar. |
-| leitores | Visitantes acessam a nova página estática. |
+| leitores | Visitantes acessam a interface React compilada (AD-002). |
 
 Data: none - a página não lê nem grava dados persistidos.
 
 ## Surface
 
-None - nothing consumed outside; a página estática não adiciona API.
+None - nothing consumed outside; a interface não adiciona API.
 
 ## Landing
 
 | One-way door | Literal shape | Alternative rejected |
 | --- | --- | --- |
 | Endereços das seções | Fragmentos `#inicio`, `#produtos`, `#diferenciais`, `#sobre` e `#contato` nos links e IDs correspondentes. | URLs de páginas separadas: o PRD pede navegação entre seções de uma landing page. |
+
+| Ferramentas da interface | React, React DOM, TypeScript e Vite, configurados em `package.json`. | HTML estático: substituído por solicitação expressa do usuário. |
 
 - Nothing else in this change is hard to reverse
 
@@ -92,6 +94,8 @@ O visitante abre a página pública e alcança cada seção prevista pelo menu.
 - `PRODUCT_BACKLOG.md` — PB-01, prioridade, critérios e dependências.
 - `prd.md` — primeira entrega, componentes e exclusões.
 - `.specs/features/pb-01/request.md` — pedido do usuário.
+
+
 
 
 
