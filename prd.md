@@ -205,7 +205,7 @@ server/
 └── .env.example            # Nomes de configuração, sem segredos
 ```
 
-Os comandos exatos de instalação, migração, inicialização e teste serão documentados no `README.md` quando a API for implementada; a estrutura e os comandos ainda não existem no projeto.
+Os comandos de instalação, provisionamento, migração, inicialização, teste e backup estão no [README](README.md). O código da API fica em `server/` e usa as dependências instaladas na raiz do projeto.
 
 ## 18. Etapas posteriores e critérios de aceite da API
 
@@ -217,3 +217,5 @@ Os comandos exatos de instalação, migração, inicialização e teste serão d
 6. Desenvolver o painel administrativo em etapa própria.
 
 A API estará pronta para integração quando as rotas documentadas funcionarem, produtos não publicados permanecerem ocultos ao público, operações administrativas exigirem autenticação, dados persistirem após reinicialização e os testes previstos passarem. A implementação e a integração não fazem parte da entrega visual inicial.
+
+Em 27/11/2026, a vitrine, a API e o painel foram implementados e verificados localmente. Os exemplos foram mantidos enquanto os dados comerciais e o destino oficial de atendimento não são definidos. Para usar o painel fora dos testes, provisione um administrador seguindo o README. A configuração e a verificação da hospedagem ficam para a implantação.

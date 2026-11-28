@@ -6,10 +6,9 @@ import App from './App';
 afterEach(cleanup);
 
 describe('navegação pública', () => {
-  it('apresenta as regiões semânticas e a marca demonstrativa', () => {
+  it('apresenta as regiões semânticas e a marca', () => {
     render(<App />);
     expect(screen.getByRole('banner')).toHaveTextContent('Vitrine Exemplo');
-    expect(screen.getByRole('banner')).toHaveTextContent('Nome demonstrativo');
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
@@ -25,8 +24,9 @@ describe('navegação pública', () => {
     expect(screen.getAllByRole('region').map((section) => section.id)).toEqual(expected.map(([, id]) => id));
     expected.forEach(([label, id], index) => {
       expect(links[index]).toHaveAttribute('href', `#${id}`);
-      expect(document.getElementById(id)).toHaveTextContent('Conteúdo demonstrativo');
-      expect(within(document.getElementById(id)!).getByRole('heading')).toBeInTheDocument();
+      const section = within(document.getElementById(id)!);
+      if (id !== 'contato') expect(document.getElementById(id)).toHaveTextContent('Conteúdo demonstrativo');
+      expect(section.getByRole('heading', { level: id === 'inicio' ? 1 : 2 })).toBeInTheDocument();
       expect(links[index]).toHaveTextContent(label);
     });
   });
